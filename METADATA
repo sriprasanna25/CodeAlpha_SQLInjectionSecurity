@@ -1,67 +1,83 @@
 Metadata-Version: 2.4
-Name: cffi
-Version: 2.1.1
-Summary: Foreign Function Interface for Python calling C code.
-Author: Armin Rigo, Maciej Fijalkowski
-Maintainer: Matt Davis, Matt Clay
-License-Expression: MIT-0
-Project-URL: Documentation, https://cffi.readthedocs.io/
-Project-URL: Changelog, https://cffi.readthedocs.io/en/latest/whatsnew.html
-Project-URL: Download, https://github.com/python-cffi/cffi/releases
-Project-URL: Contact, https://groups.google.com/forum/#!forum/python-cffi
-Project-URL: Source Code, https://github.com/python-cffi/cffi
-Project-URL: Issue Tracker, https://github.com/python-cffi/cffi/issues
-Classifier: Programming Language :: Python
-Classifier: Programming Language :: Python :: 3
-Classifier: Programming Language :: Python :: 3.10
-Classifier: Programming Language :: Python :: 3.11
-Classifier: Programming Language :: Python :: 3.12
-Classifier: Programming Language :: Python :: 3.13
-Classifier: Programming Language :: Python :: 3.14
-Classifier: Programming Language :: Python :: 3.15
-Classifier: Programming Language :: Python :: Free Threading :: 2 - Beta
-Classifier: Programming Language :: Python :: Implementation :: CPython
+Name: click
+Version: 8.5.1
+Summary: Composable command line interface toolkit
+Maintainer-email: Pallets <contact@palletsprojects.com>
 Requires-Python: >=3.10
 Description-Content-Type: text/markdown
-License-File: LICENSE
-Requires-Dist: pycparser; implementation_name != "PyPy"
-Dynamic: license-file
+License-Expression: BSD-3-Clause
+Classifier: Development Status :: 5 - Production/Stable
+Classifier: Intended Audience :: Developers
+Classifier: Operating System :: OS Independent
+Classifier: Programming Language :: Python
+Classifier: Typing :: Typed
+License-File: LICENSE.txt
+Project-URL: Changes, https://click.palletsprojects.com/page/changes/
+Project-URL: Chat, https://discord.gg/pallets
+Project-URL: Documentation, https://click.palletsprojects.com/
+Project-URL: Donate, https://palletsprojects.com/donate
+Project-URL: Source, https://github.com/pallets/click/
 
-[![GitHub Actions Status](https://github.com/python-cffi/cffi/actions/workflows/ci.yaml/badge.svg?branch=main)](https://github.com/python-cffi/cffi/actions/workflows/ci.yaml?query=branch%3Amain++)
-[![PyPI version](https://img.shields.io/pypi/v/cffi.svg)](https://pypi.org/project/cffi)
-[![Read the Docs](https://img.shields.io/badge/docs-latest-blue.svg)][Documentation]
+<div align="center"><img src="https://raw.githubusercontent.com/pallets/click/refs/heads/stable/docs/_static/click-name.svg" alt="" height="150"></div>
+
+# Click
+
+Click is a Python package for creating beautiful command line interfaces
+in a composable way with as little code as necessary. It's the "Command
+Line Interface Creation Kit". It's highly configurable but comes with
+sensible defaults out of the box.
+
+It aims to make the process of writing command line tools quick and fun
+while also preventing any frustration caused by the inability to
+implement an intended CLI API.
+
+Click in three points:
+
+-   Arbitrary nesting of commands
+-   Automatic help page generation
+-   Supports lazy loading of subcommands at runtime
 
 
-CFFI
-====
+## A Simple Example
 
-Foreign Function Interface for Python calling C code.
+```python
+import click
 
-Please see the [Documentation] or uncompiled in the `doc/` subdirectory.
+@click.command()
+@click.option("--count", default=1, help="Number of greetings.")
+@click.option("--name", prompt="Your name", help="The person to greet.")
+def hello(count, name):
+    """Simple program that greets NAME for a total of COUNT times."""
+    for _ in range(count):
+        click.echo(f"Hello, {name}!")
 
-Download
---------
+if __name__ == '__main__':
+    hello()
+```
 
-[Download page](https://github.com/python-cffi/cffi/releases)
+```
+$ python hello.py --count=3
+Your name: Click
+Hello, Click!
+Hello, Click!
+Hello, Click!
+```
 
-Source Code
------------
 
-Source code is publicly available on
-[GitHub](https://github.com/python-cffi/cffi).
+## Donate
 
-Contact
--------
+The Pallets organization develops and supports Click and other popular
+packages. In order to grow the community of contributors and users, and
+allow the maintainers to devote more time to the projects, [please
+donate today][].
 
-[Mailing list](https://groups.google.com/forum/#!forum/python-cffi)
+[please donate today]: https://palletsprojects.com/donate
 
-Testing/development tips
-------------------------
+## Contributing
 
-After `git clone` or `wget && tar`, we will get a directory called `cffi` or `cffi-x.x.x`. We call it `repo-directory`. To run tests under CPython, run the following in the `repo-directory`:
+See our [detailed contributing documentation][contrib] for many ways to
+contribute, including reporting issues, requesting features, asking or answering
+questions, and making PRs.
 
-    pip install pytest
-    pip install -e .  # editable install of CFFI for local development
-    pytest src/c/ testing/
+[contrib]: https://palletsprojects.com/contributing/
 
-[Documentation]: http://cffi.readthedocs.org/
