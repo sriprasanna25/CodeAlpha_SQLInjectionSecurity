@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: sql-injection-cloud-security
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: AES_256_KEY
+        sync: false
+      - key: SECURITY_TEST_CODE
+        sync: false
+      - key: COOKIE_SECURE
+        value: "1"

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Security Demo{% endblock %}
+{% block content %}<section class="form-card"><p class="eyebrow">CONTROLLED CLASSROOM DEMO</p><h1>SQL injection detection test</h1>
+<p>Enter the security test code configured by the project owner and a sample string. The sample is inspected only; it is never sent to a SQL execution statement.</p>
+<form method="post">
+<label>Capability code<input name="capability_code" type="password" required></label>
+<label>Sample input to inspect<textarea name="sample_input" rows="3" placeholder="Enter a sample string" required></textarea></label>
+<button class="button" type="submit">Inspect sample</button>
+</form>
+{% if result %}<div class="result {{ result[0] }}"><strong>{{ result[0]|upper }}</strong><p>{{ result[1] }}</p></div>{% endif %}
+</section>{% endblock %}

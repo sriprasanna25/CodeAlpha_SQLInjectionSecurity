@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Home | Cloud Data Security{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">CLOUD COMPUTING INTERNSHIP PROJECT</p>
+  <h1>Detecting Data Leaks Using SQL Injection</h1>
+  <p>A beginner-friendly demonstration of layered web-application security, AES-256-GCM encryption, and SQL injection prevention.</p>
+  <div class="actions"><a class="button" href="{{ url_for('register') }}">Create account</a><a class="button secondary" href="{{ url_for('security_check') }}">Open security demo</a></div>
+</section>
+<section class="grid">
+  <article class="card"><h2>Layer 1: Input checks</h2><p>Suspicious-looking inputs are flagged before the application processes them.</p></article>
+  <article class="card"><h2>Layer 2: Parameterized SQL</h2><p>Database values are passed separately from SQL commands, preventing input from becoming SQL code.</p></article>
+  <article class="card"><h2>AES-256-GCM</h2><p>Private notes are encrypted before storage and decrypted only for the signed-in user.</p></article>
+</section>
+<p class="notice"><strong>Important:</strong> Pattern detection is only a demonstration. Parameterized queries are the primary SQL injection defense.</p>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}<section class="card"><p class="eyebrow">SECURE AREA</p><h1>Welcome, {{ session.get('username') }}!</h1>
+<h2>Your decrypted private note</h2><p class="note">{{ private_note or "No private note was added." }}</p>
+<p>Your account is authenticated. The private note was encrypted in the database using AES-256-GCM.</p></section>{% endblock %}
